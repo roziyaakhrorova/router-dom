@@ -1,16 +1,50 @@
-# React + Vite
+# Tarjimon Pro — Lug'at va Tarjimon
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Professional tarjimon va lug'at ilovasi. React + Vite + React Router DOM.
 
-Currently, two official plugins are available:
+## Imkoniyatlar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Tarjimon** — istalgan so'z yoki gapni tarjima qiladi:
+  - 12 618 so'zlik o'zbekcha–inglizcha lug'atdan **tezkor** izlash (transkripsiya, so'z turi, ma'nolar bilan)
+  - Lug'atda topilmagan so'zlar uchun **onlayn tarjima** (Google Translate + MyMemory fallback) — har qanday so'z tarjima qilinadi
+  - Yo'nalishlar: Inglizcha ↔ O'zbekcha, Ruscha ham qo'shilgan
+  - Ovozli o'qish (TTS) va nusxalash tugmalari
+- **Lug'at** — barcha 12 618 so'z:
+  - Qidiruv (inglizcha yoki o'zbekcha)
+  - Harf (A–Z) va so'z turi bo'yicha filtr
+  - 60 tadan sahifalash — hamma so'zlar ko'rinib turadi
+- **Kirish / Chiqish** — demo profil bilan tizimga kirish va chiqish tugmalari (localStorage'da saqlanadi)
 
-## React Compiler
+## Ishga tushirish
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev      # development server
+npm run build    # production build
+npm run lint     # oxlint
+```
 
-## Expanding the Oxlint configuration
+## Lug'at ma'lumotlari
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Lug'at `scripts/build-dictionary.js` yordamida
+[Boxodir0606/English_Uzbek_Dictionary](https://github.com/Boxodir0606/English_Uzbek_Dictionary) bazasidan
+`src/data/dictionary.js` fayliga qurilgan:
+
+```bash
+node scripts/build-dictionary.js <dictionary.db>
+```
+
+Har bir yozuv: `[inglizcha, so'z turi, transkripsiya, o'zbekcha ma'nolar, sanoq]`.
+
+## Tuzilishi
+
+```
+src/
+  auth.js                 # auth context, useAuth, demo foydalanuvchilar
+  context/AuthContext.jsx # AuthProvider (localStorage)
+  data/dictionary.js      # 12 618 so'zlik lug'at (generated)
+  services/translator.js  # lug'at izlash + onlayn tarjima logikasi
+  pages/Translator.jsx    # tarjimon sahifasi
+  pages/Dictionary.jsx    # lug'at sahifasi
+  pages/Login.jsx         # kirish sahifasi
+```
